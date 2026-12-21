@@ -2,7 +2,9 @@
 
 Prior-Data Fitted Networks (PFNs) learn from tasks sampled from a prior. At prediction time, a trained network uses examples in context to approximate a posterior predictive distribution.
 
-**[Compare PFN priors](docs/priors.md)** · [Read the foundational papers](#start-here) · [Find an implementation](#software) · [Suggest a resource](CONTRIBUTING.md)
+**[Compare PFN priors](docs/priors.md)** — What does each simulator generate, what can the network observe, and which assumptions should you check? The guide covers prediction, [causal effects](docs/priors.md#causal-effects) and structured outputs.
+
+[Read the foundational papers](#start-here) · [Find an implementation](#software) · [Suggest a resource](CONTRIBUTING.md)
 
 ## Contents
 
@@ -21,7 +23,9 @@ Prior-Data Fitted Networks (PFNs) learn from tasks sampled from a prior. At pred
 
 ## Start here
 
-Read these in order to move from the training objective to a working implementation. Each paper appears once in the index. An arXiv label identifies the linked version and its first posting year.
+For a short introduction, read the [PFN chapter of Tabular Foundation Models](https://tabularfoundationmodels.com/prior-data-fitted-networks). The papers below take you from the training objective to a working implementation.
+
+Each paper appears once in the index. An arXiv label identifies the linked version and its first posting year.
 
 - [Transformers Can Do Bayesian Inference](https://arxiv.org/abs/2112.10510) (ICLR 2022) - Introduces the PFN objective by masking targets in simulated datasets and predicting them from the remaining observations.
 - [Statistical Foundations of Prior-Data Fitted Networks](https://proceedings.mlr.press/v202/nagler23a.html) (ICML 2023) - Gives a frequentist account of how a fixed network can improve as its input dataset grows.
@@ -50,6 +54,7 @@ Read these in order to move from the training objective to a working implementat
 - [TabICLv2](https://proceedings.mlr.press/v306/qu26a.html) (ICML 2026) - Uses ablations to study how the data generator, attention mechanism and optimizer affect performance.
 - [TabPFN-3](https://arxiv.org/abs/2605.13986) (technical report, 2026) - Studies scaling to a million training rows and transfer to time series and relational data.
 - [TabPFN-3.5](https://arxiv.org/abs/2609.17895) (technical report, 2026) - Evaluates grouped and temporal splits, mixed data types and the trade-off between inference time and accuracy.
+- [TabPFN-4](https://priorlabs.ai/technical-reports/tabpfn-4-preview) (technical preview, 2026) - Prior Labs reports subquadratic inference scaling with row count and evaluates contexts of up to ten million rows. [Release notes](https://priorlabs.ai/blog-posts/tabpfn-4)
 - [MultiModalPFN](https://arxiv.org/abs/2602.20223) (CVPR 2026) - Projects image and text representations into tokens that a tabular PFN can process. [Code](https://github.com/too-z/MultiModalPFN)
 
 ## Architecture and efficiency
