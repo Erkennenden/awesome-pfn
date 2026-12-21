@@ -1,0 +1,30 @@
+name: Suggest a resource
+description: Propose a paper, benchmark, implementation or set of weights.
+title: "[Resource] "
+body:
+  - type: input
+    id: source
+    attributes:
+      label: Primary source
+      description: Link the paper, official repository or model card.
+    validations:
+      required: true
+  - type: textarea
+    id: contribution
+    attributes:
+      label: What does this add to the list?
+      description: Name the proposed section, the PFN contribution and the closest existing entry.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Supporting evidence
+      description: Point to the relevant section, figure or release. Include a venue record if claiming acceptance.
+    validations:
+      required: true
+  - type: textarea
+    id: resources
+    attributes:
+      label: Code, weights and affiliation
+      description: Include official links when available. Mention your role if you contributed to this work.

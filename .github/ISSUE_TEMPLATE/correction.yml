@@ -1,0 +1,23 @@
+name: Report a correction
+description: Flag a broken link, revision, duplicate or inaccurate claim.
+title: "[Correction] "
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Affected entry
+      description: Give the model name, paper title or section link.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What needs to change?
+      description: Describe the problem and the proposed correction. For a broken link, include the failing URL.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source or replacement URL
+      description: Link an official record when available.
