@@ -38,6 +38,7 @@ Each paper appears once in the index. An arXiv label identifies the linked versi
 - [The Future of Bayesian Prediction Is Prior-Fitted](https://proceedings.mlr.press/v267/muller25d.html) (ICML 2025, position paper) - Examines when the ability to simulate tasks makes prior fitting a useful way to spend pretraining compute.
 - [Mitra](https://proceedings.neurips.cc/paper_files/paper/2025/hash/177d68f4adef163b7b123b5c5adb3c60-Abstract-Conference.html) (NeurIPS 2025) - Studies how to select complementary synthetic generators for a mixture prior. [Classifier weights](https://huggingface.co/autogluon/mitra-classifier) · [Regressor weights](https://huggingface.co/autogluon/mitra-regressor)
 - [Structured Priors](https://arxiv.org/abs/2611.04056) (arXiv 2026) - Formalizes how operations such as mixing and projection combine component priors.
+- [The Supervision Ladder for Tabular Foundation Models](https://arxiv.org/abs/2612.28081) (arXiv 2026) - Shows how averaging over hidden simulator variables can reduce gradient variance for each query while increasing it for the whole table.
 - [Characterizing the Separability Gap in Prior-Data Fitted Networks](https://arxiv.org/abs/2610.14989) (arXiv 2026) - Shows when unlabeled query features carry information about the label mechanism, changing the target of Bayesian prediction.
 - [Robustness from the Prior](https://arxiv.org/abs/2612.12150) (arXiv 2026) - Continues pretraining with corrupted context rows and clean query targets, then measures the trade-off between robustness and clean-data accuracy.
 - [PriorTune](https://arxiv.org/abs/2611.05141) (arXiv 2026) - Uses tasks sampled from PFN priors to select hyperparameter configurations for conventional tabular models.
@@ -46,17 +47,19 @@ Each paper appears once in the index. An arXiv label identifies the linked versi
 
 - [Uncertainty Quantification for Prior-Data Fitted Networks Using Martingale Posteriors](https://arxiv.org/abs/2505.11325) (arXiv 2025) - Constructs uncertainty distributions for quantities such as conditional means and quantiles from a predictive model.
 - [TabMGP](https://proceedings.mlr.press/v306/ng26a.html) (ICML 2026) - Uses TabPFN as a predictive rule to obtain martingale posteriors for parameters defined by a loss function. [Code](https://github.com/weiyaw/tabmgp)
+- [Looking One Row Ahead](https://arxiv.org/abs/2612.26375) (arXiv 2026) - Estimates the posterior covariance of the regression function from the change in predictions after appending a row with a label sampled from the model.
 - [EpICL](https://arxiv.org/abs/2612.04473) (arXiv 2026) - Uses a warped Student-t process to model uncertainty about the conditional outcome distribution and dependence across predictions. [Code](https://github.com/ElSacho/EpICL)
 - [WeightedPFN](https://arxiv.org/abs/2611.29789) (arXiv 2026) - Combines weighted attention and a normalized weighted loss to learn from samples with unequal weights. [Code](https://github.com/xiajunwen1007/WeightedPFN) · [Gated weights](https://huggingface.co/xiajunwen/WeightedPFN)
+- [CR-PFN](https://arxiv.org/abs/2612.36398) (arXiv 2026) - Predicts cumulative incidence for competing risks from censored observations by modeling the time and cause of the first event jointly.
 - [Mechanistic Evidence for Spectral Structures in Prior-Data Fitted Networks](https://arxiv.org/abs/2601.21731) (arXiv 2026) - Probes hidden representations and decodes them into stationary kernels for Gaussian process regression.
 
 ## Tabular models
 
 - [TabICL](https://proceedings.mlr.press/v267/qu25d.html) (ICML 2025) - Builds fixed-size row embeddings before applying an in-context transformer to large tables. [Code](https://github.com/soda-inria/tabicl)
-- [TabPFN-2.5](https://arxiv.org/abs/2511.08667) (technical report, 2025) - Extends the training regime to tables with more rows and features and evaluates the model on TabArena.
+- [TabPFN-2.5](https://arxiv.org/abs/2511.08667) (technical report, 2025) - Extends the training regime to tables with more rows and features and evaluates the model on TabArena. [Non-commercial weights](https://huggingface.co/Prior-Labs/tabpfn_2_5)
 - [TabICLv2](https://proceedings.mlr.press/v306/qu26a.html) (ICML 2026) - Uses ablations to study how the data generator, attention mechanism and optimizer affect performance.
-- [TabPFN-3](https://arxiv.org/abs/2605.13986) (technical report, 2026) - Studies scaling to a million training rows and transfer to time series and relational data.
-- [TabPFN-3.5](https://arxiv.org/abs/2609.17895) (technical report, 2026) - Evaluates grouped and temporal splits, mixed data types and the trade-off between inference time and accuracy.
+- [TabPFN-3](https://arxiv.org/abs/2605.13986) (technical report, 2026) - Studies scaling to a million training rows and transfer to time series and relational data. [Non-commercial weights](https://huggingface.co/Prior-Labs/tabpfn_3)
+- [TabPFN-3.5](https://arxiv.org/abs/2609.17895) (technical report, 2026) - Evaluates grouped and temporal splits, mixed data types and the trade-off between inference time and accuracy. [Non-commercial weights](https://huggingface.co/Prior-Labs/tabpfn_3_5)
 - [TabPFN-4](https://priorlabs.ai/technical-reports/tabpfn-4-preview) (technical preview, 2026) - Prior Labs reports subquadratic inference scaling with row count and evaluates contexts of up to ten million rows. [Release notes](https://priorlabs.ai/blog-posts/tabpfn-4)
 - [MultiModalPFN](https://arxiv.org/abs/2602.20223) (CVPR 2026) - Projects image and text representations into tokens that a tabular PFN can process. [Code](https://github.com/too-z/MultiModalPFN)
 - [XPFN](https://arxiv.org/abs/2612.34571) (arXiv 2026) - Queries synthetic response functions on subsets of features to teach a regressor to predict outcomes and estimate Shapley values in one pass. [Code](https://github.com/ruid7181/XPFN)
@@ -104,12 +107,14 @@ Each paper appears once in the index. An arXiv label identifies the linked versi
 - [TabClustPFN](https://arxiv.org/abs/2601.21656) (NeurIPS 2026) - Separates cluster-count prediction from partition inference and uses a loss invariant to cluster numbering. [Code](https://github.com/Tianqi-Zhao/TabClustPFN)
 - [GraphPFN](https://proceedings.mlr.press/v306/eremeev26a.html) (ICML 2026) - Samples attributed graphs and adds neighborhood aggregation to a tabular model for node prediction. [Code](https://github.com/yandex-research/graphpfn) · [Weights](https://huggingface.co/eremeev-d/graphpfn-1.3)
 - [NeoGFM](https://arxiv.org/abs/2612.25112) (arXiv 2026) - Trains a transformer with neighborhood attention on synthetic graphs for node classification, node regression and link prediction. [Code](https://github.com/neo4j/graph-foundation-models) · [Weights](https://huggingface.co/neo4j/NeoGFM)
+- [MosaicPFN](https://arxiv.org/abs/2612.28765) (arXiv 2026) - Infers missing transition and observation probabilities from partial interaction traces so a solver can reuse the same local rules in a new object graph. [Interactive examples](https://hkbu-knowcomp.github.io/MosaicPFN/)
 
 ## Scientific modeling
 
 - [DVA-PFN](https://arxiv.org/abs/2509.20950) (arXiv 2025) - Computes similarities from inputs and routes labels through attention values to approximate Gaussian process prediction. [Code](https://github.com/PSquare-Lab/DVA-PFN)
 - [PDE-PFN](https://arxiv.org/abs/2610.13334) (NeurIPS 2026) - Learns to predict solution fields for partial differential equations from noisy approximate solutions.
 - [MixSIARPFN](https://arxiv.org/abs/2611.38583) (arXiv 2026) - Trains transformers on simulations from stable isotope mixing models and compares their posterior estimates of source proportions with MCMC. [R package](https://github.com/andrewcparnell/MixSIARPFN)
+- [BrainPFN](https://arxiv.org/abs/2611.06934) (arXiv 2026) - Pairs real brain connectivity matrices with synthetic scores from sampled kernel functions to predict behavior in new cohorts. [Code](https://github.com/carloalbertobarbano/BrainPFN)
 
 ## Benchmarks and evaluation
 
@@ -125,7 +130,7 @@ Each paper appears once in the index. An arXiv label identifies the linked versi
 For historical experiments, see the [original research code](docs/priors.md#original-research-code).
 
 - [PFNs](https://github.com/SamuelGabriel/PFNs) - Define a task generator, train a PFN and inspect the resulting predictive distribution.
-- [TabPFN](https://github.com/PriorLabs/TabPFN) - Run tabular classification and regression with the Prior Labs Python package.
+- [TabPFN](https://github.com/PriorLabs/TabPFN) - Run tabular classification and regression with the Prior Labs Python package and inspect [how test rows attend to training rows](https://github.com/PriorLabs/TabPFN/releases/tag/v10.5.0) in v3 and v3.5.
 - [TabPFN Extensions](https://github.com/PriorLabs/tabpfn-extensions) - Explore feature selection, explanations, data generation and outlier detection.
 
 ## Contributing
