@@ -1,0 +1,65 @@
+name: Check the list
+
+on:
+  pull_request:
+    paths: ['**/*.md', '.github/workflows/check-list.yml']
+  push:
+    branches: [main]
+    paths: ['**/*.md', '.github/workflows/check-list.yml']
+  schedule:
+    - cron: '23 12 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  markdown:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check local files and section anchors
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          lycheeVersion: v0.24.2
+          args: >-
+            --offline --include-fragments --no-progress
+            README.md CONTRIBUTING.md 'docs/*.md' .github/PULL_REQUEST_TEMPLATE.md
+      - name: Run awesome-lint
+        run: |
+          npm install --prefix "$RUNNER_TEMP/awesome" --no-save --no-audit --no-fund --ignore-scripts awesome-lint@2.3.0
+          node --input-type=module <<'JS'
+          import {pathToFileURL} from 'node:url';
+          const path = process.env.RUNNER_TEMP + '/awesome/node_modules/awesome-lint/index.js';
+          const {default: lint} = await import(pathToFileURL(path));
+          const files = await lint({filename: 'README.md'});
+          for (const file of files) {
+            for (const message of file.messages) {
+              // Contributors cannot change repository topics in a pull request.
+              const topic = message.ruleId === 'awesome-github' && message.reason.endsWith('as a GitHub topic');
+              const warning = topic || message.ruleId === 'awesome-spell-check';
+              console.log(warning ? 'Warning' : 'Error', String(message));
+              if (!warning) process.exitCode = 1;
+            }
+          }
+          JS
+
+  external-links:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check public URLs
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          lycheeVersion: v0.24.2
+          args: >-
+            --no-progress --exclude-all-private --max-retries 2 --timeout 20
+            --max-concurrency 4 --host-concurrency 2 --host-request-interval 1s
+            README.md CONTRIBUTING.md 'docs/*.md' .github/PULL_REQUEST_TEMPLATE.md
