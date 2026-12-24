@@ -2,9 +2,14 @@
 
 Prior-Data Fitted Networks (PFNs) learn from tasks sampled from a prior. At prediction time, a trained network uses examples in context to approximate a posterior predictive distribution.
 
-**[Compare PFN priors](docs/priors.md)** — What does each simulator generate, what can the network observe, and which assumptions should you check? The guide covers prediction, [causal effects](docs/priors.md#causal-effects) and structured outputs.
+**[Reading paths](docs/reading.md)** · [Compare PFN priors](docs/priors.md) · [Suggest a paper](https://github.com/Erkennenden/awesome-pfn/issues/new?template=suggest.yml)
 
-[Read the foundational papers](#start-here) · [Find an implementation](#software) · [Suggest a resource](CONTRIBUTING.md)
+| Goal                        | Start with                                                                                      |
+| --------------------------- | ----------------------------------------------------------------------------------------------- |
+| Build a small PFN           | [Trace one simulated task from generator to prediction](docs/reading.md#build-a-pfn)            |
+| Design a training prior     | [Separate the effects of the generator and the training target](docs/reading.md#design-a-prior) |
+| Estimate a treatment effect | [Check identification and define the intervention](docs/reading.md#estimate-a-causal-effect)    |
+| Evaluate a model            | [Choose a split that matches how the model will be used](docs/reading.md#evaluate-transfer)     |
 
 ## Contents
 
@@ -135,6 +140,8 @@ For historical experiments, see the [original research code](docs/priors.md#orig
 
 ## Contributing
 
-[Suggest a paper or report a correction](https://github.com/Erkennenden/awesome-pfn/issues/new/choose). The [selection criteria](CONTRIBUTING.md) explain how we check sources, merge versions and choose the starting papers.
+[Report a correction](https://github.com/Erkennenden/awesome-pfn/issues/new?template=correction.yml) or [review the selection criteria](CONTRIBUTING.md). For a paper suggestion, tell us what it adds over the closest entry and point to a section or figure that supports it.
+
+## Related Lists
 
 For industry examples, see [Awesome TabPFN](https://github.com/PriorLabs/awesome-tabpfn). For a broader bibliography, see [Awesome Prior-Data Fitted Networks](https://github.com/Cloudy1225/Awesome-Prior-Data-Fitted-Networks).

@@ -2,6 +2,14 @@
 
 Help a reader decide which paper to read, which assumption to check or which implementation to use. [Suggest a resource or report a correction](https://github.com/Erkennenden/awesome-pfn/issues/new/choose) or open a focused pull request.
 
+## Ways to help
+
+- **Suggest a paper.** Use the [resource form](https://github.com/Erkennenden/awesome-pfn/issues/new?template=suggest.yml). Identify the closest entry and explain what a reader would learn by reading both.
+- **Check a claim.** Use the [correction form](https://github.com/Erkennenden/awesome-pfn/issues/new?template=correction.yml). Include a source location and the wording you would change.
+- **Review a reading path.** Pick one [research question](docs/reading.md) and try the suggested comparison. If two methods need different inputs or estimate different quantities, show where the comparison breaks down.
+
+For example, the [spillover comparison](docs/priors.md#causal-effects) separates the focal unit’s treatment from the neighbors’ assignment policy. A reviewer can check both columns directly against the definitions in each paper.
+
 ## What belongs here
 
 A resource should pass all three checks.
@@ -40,6 +48,8 @@ Omit unavailable links and separators. For a preprint use `(arXiv YYYY)`. For a 
 - Give the affected entry, the proposed correction and a primary source. Retractions or disputed claims warrant a review of the description and its inclusion.
 - Keep a paper when its code moves. Prefer the new canonical location. If the original implementation is useful only for reproduction, document its status under [original research code](docs/priors.md#original-research-code).
 - Check relative links, section anchors, duplicate entries and the rendered diff. Keep unrelated formatting changes out of a submission.
+- From a Git checkout, run `npx --yes --ignore-scripts awesome-lint@2.3.0 README.md` to check the index. Maintainers handle repository settings such as topics.
+- If a site times out, blocks automated requests or requires sign-in, verify the destination before removing a link. Prefer a stable paper page over a temporary download URL.
 - An AI-assisted daily search checks for new work and revisions. Only substantive updates warrant a commit. The public source takes precedence over an automatically drafted summary. A listed implementation has not necessarily been run or independently reproduced.
 
 Contribute original descriptions and links. The list uses [CC0](LICENSE). Linked papers, code and model weights retain their own terms.

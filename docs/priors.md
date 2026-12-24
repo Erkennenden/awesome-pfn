@@ -31,7 +31,14 @@ Imagine two studies with identical column names. In one, treatment assignment de
 | [IPFN](https://arxiv.org/abs/2612.22012) | Paired factual and intervened observations from structural causal models. | Extends TabPFN-3.5 with intervention indicators, experimental-row flags and column information. | Compare the same weights with and without the intervention query. Give baselines the same experimental information. |
 | [iPFN for network interference](https://arxiv.org/html/2612.30997v1) | Simulated network experiments vary graph structure, neighbor effects and individual responses. | A learned neighborhood encoder and a Gaussian coefficient prior let observed outcomes update direct and spillover effect estimates. | Is interference confined to immediate neighbors? Does the assignment policy support each exposure being compared? |
 
-**Two ways to handle network interference.** [iPFN](https://arxiv.org/html/2612.30997v1) fixes the encoder at deployment and updates the posterior over coefficients. [TANI](https://arxiv.org/html/2612.18119v1) trains a graph encoder on the target network through a frozen TabPFN decoder. Before comparing their errors, match the treatment contrasts, the definition of neighbor exposure and the outcomes available for fitting.
+**Two ways to handle network interference.** [iPFN](https://arxiv.org/html/2612.30997v1) fixes the encoder at deployment and updates the posterior over coefficients. [TANI](https://arxiv.org/html/2612.18119v1) trains a graph encoder on the target network through a frozen TabPFN decoder. Their reported spillover effects also answer different questions.
+
+| Study | Focal unit | What changes for its neighbors? |
+| --- | --- | --- |
+| [iPFN, §3.1](https://arxiv.org/html/2612.30997v1) | Treated | The synthetic experiments compare a strict majority treated with at most half treated, averaging over assignments within each group. |
+| [TANI, §4.1](https://arxiv.org/html/2612.18119v1) | Untreated | Experiments 2–4 change the treatment probability from 0.2 to 0.7. |
+
+With four neighbors, iPFN puts two treated neighbors in the low group and three in the high group. Under TANI's two policies, either count can occur. For a matched comparison, fix the focal treatment, the neighbor assignment policy and the outcomes each model can observe.
 
 **Why the distinction matters.** For a given covariate profile, predicting an outcome among people who received a treatment can differ from predicting the outcome if that treatment were assigned. A causal graph used to synthesize training tables does not by itself identify the effect of a treatment in a new study.
 
