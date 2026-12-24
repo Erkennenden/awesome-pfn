@@ -86,6 +86,7 @@ Each paper appears once in the index. An arXiv label identifies the linked versi
 - [CausalFM](https://arxiv.org/abs/2506.10914) (ICLR 2026) - Constructs priors for back-door, front-door and instrumental-variable settings. [Code](https://github.com/yccm/CausalFM)
 - [Frequentist Consistency of Prior-Data Fitted Networks for Causal Inference](https://proceedings.mlr.press/v306/melnychuk26a.html) (ICML 2026) - Studies persistent prior-induced bias in average treatment effects and proposes a one-step posterior correction. [Code](https://github.com/Valentyn1997/freq-cons-pfns)
 - [Predict and Intervene](https://arxiv.org/abs/2612.22012) (arXiv 2026) - Isolates the contributions of interventional training, explicit intervention queries and experimental data to effect estimation. [Code and weights](https://github.com/andrijaster/IPFN)
+- [ULoC](https://arxiv.org/abs/2612.27545) (arXiv 2026) - Pairs each counterfactual query with the same unit’s observed record in a PFN that also answers observational and interventional queries. [Code and weights (paper version v1.0.0)](https://huggingface.co/liminalplanes/uloc)
 - [iPFN for network interference](https://arxiv.org/abs/2612.30997) (arXiv 2026) - Learns from simulated network experiments to estimate direct, spillover and total treatment effects for individuals and populations.
 - [TANI](https://arxiv.org/abs/2612.18119) (arXiv 2026) - Fits a graph encoder on the target network while keeping the TabPFN outcome model frozen to estimate own and peer treatment effects.
 - [Amortized Causal Discovery with Prior-Fitted Networks](https://arxiv.org/abs/2512.11840) (arXiv 2025) - Uses a PFN to estimate likelihoods for scoring candidate causal structures.
@@ -102,7 +103,9 @@ Each paper appears once in the index. An arXiv label identifies the linked versi
 ## Bayesian optimization
 
 - [PFNs4BO](https://proceedings.mlr.press/v202/muller23a.html) (ICML 2023) - Builds surrogate models from sampled functions and incorporates prior information about likely optima.
+- [MTPFN](https://openreview.net/forum?id=Ge3wbgb2Vi) (SPIGM Workshop at NeurIPS 2025) - Trains a surrogate on mixtures of related and unrelated tasks to limit negative transfer from past optimization runs. [Training code](https://github.com/yucenli/mtpfn)
 - [TIPBO](https://arxiv.org/abs/2612.14220) (arXiv 2026) - Uses TabPFN predictions and input gradients to set the prior mean and length scales of a Gaussian process for high-dimensional optimization.
+- [Order or Not](https://arxiv.org/abs/2612.37870) (arXiv 2026) - Compares frozen TabPFN and Gaussian process surrogates across 33 problems, varying the search strategy and distinguishing ordered levels from unordered categories. [Code](https://github.com/chrishat310/order-or-not)
 - [FT-PFN](https://proceedings.mlr.press/v235/rakotoarison24a.html) (ICML 2024) - Extrapolates partial learning curves to help decide which training runs to resume. [Code](https://github.com/automl/ifBO)
 - [NSL-PFN](https://proceedings.mlr.press/v267/lee25q.html) (ICML 2025) - Samples synthetic scaling laws to estimate the uncertainty of extrapolations to larger compute budgets. [Code](https://github.com/DongWooLee-Eli/nslpfn)
 
@@ -124,10 +127,11 @@ Each paper appears once in the index. An arXiv label identifies the linked versi
 ## Benchmarks and evaluation
 
 - [TabArena](https://proceedings.neurips.cc/paper_files/paper/2025/hash/1697e3fb412da11dc9488249f9e7bbc9-Abstract-Datasets_and_Benchmarks_Track.html) (NeurIPS 2025) - Compares tabular models across tuning budgets and validation strategies. [Code](https://github.com/autogluon/tabarena)
-- [BeyondArena](https://arxiv.org/abs/2606.30410) (arXiv 2026) - Extends evaluation to temporal and grouped splits, varying dimensionality and mixed feature types.
+- [BeyondArena](https://arxiv.org/abs/2606.30410) (NeurIPS 2026) - Compares 11 models across 142 datasets with random, temporal or grouped splits. [Examples](https://github.com/autogluon/tabarena/tree/main/examples/beyondarena) · [Datasets](https://huggingface.co/datasets/TabArena/BeyondArena)
 - [A Closer Look at TabPFN v2](https://proceedings.neurips.cc/paper_files/paper/2025/hash/c57b3718381cb2bf9c1ccd63377f2448-Abstract-Conference.html) (NeurIPS 2025) - Probes how the model handles heterogeneous features and studies the representations it learns.
 - [Realistic Evaluation of TabPFN v2 in Open Environments](https://arxiv.org/abs/2505.16226) (arXiv 2025) - Tests performance under distribution shifts and class imbalance.
 - [When to Trust a PFN](https://arxiv.org/abs/2611.34767) (NeurIPS 2026) - Uses a labeled reference set to detect harmful shifts in unlabeled batches by testing how readily a decoder can disagree with its own predictions. [CALD implementation for nanoTabICLv2](https://github.com/teivng/cald)
+- [Rethinking Tabular Foundation Models for Data Stream Classification](https://arxiv.org/abs/2610.05352) (arXiv 2026) - Evaluates context selection, prediction latency and recovery from drift for TabPFN and other classifiers on 12 data streams.
 - [When Does Fine-Tuning Help Tabular Foundation Models?](https://arxiv.org/abs/2612.31665) (arXiv 2026) - Compares eight models with and without supervised fine-tuning across 55 datasets and identifies tasks where updating the weights hurts performance. [Code and results](https://github.com/hujuDev/tfm-finetuning)
 
 ## Software
