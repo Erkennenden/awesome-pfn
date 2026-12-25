@@ -46,6 +46,7 @@ Each paper appears once in the index. An arXiv label identifies the linked versi
 - [The Supervision Ladder for Tabular Foundation Models](https://arxiv.org/abs/2612.28081) (arXiv 2026) - Shows how averaging over hidden simulator variables can reduce gradient variance for each query while increasing it for the whole table.
 - [Characterizing the Separability Gap in Prior-Data Fitted Networks](https://arxiv.org/abs/2610.14989) (arXiv 2026) - Shows when unlabeled query features carry information about the label mechanism, changing the target of Bayesian prediction.
 - [Robustness from the Prior](https://arxiv.org/abs/2612.12150) (arXiv 2026) - Continues pretraining with corrupted context rows and clean query targets, then measures the trade-off between robustness and clean-data accuracy.
+- [CellPFN](https://arxiv.org/abs/2612.40854) (arXiv 2026) - Estimates the probability that each numeric cell is corrupted and tests how well it detects error types omitted from its training prior. [Code](https://github.com/JLuengo/CellPFN) · [Weights](https://github.com/JLuengo/CellPFN/releases/tag/v1.0)
 - [PriorTune](https://arxiv.org/abs/2611.05141) (arXiv 2026) - Uses tasks sampled from PFN priors to select hyperparameter configurations for conventional tabular models.
 
 ## Statistical inference
@@ -67,14 +68,16 @@ Each paper appears once in the index. An arXiv label identifies the linked versi
 - [TabPFN-3.5](https://arxiv.org/abs/2609.17895) (technical report, 2026) - Evaluates grouped and temporal splits, mixed data types and the trade-off between inference time and accuracy. [Non-commercial weights](https://huggingface.co/Prior-Labs/tabpfn_3_5)
 - [TabPFN-4](https://priorlabs.ai/technical-reports/tabpfn-4-preview) (technical preview, 2026) - Prior Labs reports subquadratic inference scaling with row count and evaluates contexts of up to ten million rows. [Release notes](https://priorlabs.ai/blog-posts/tabpfn-4)
 - [MultiModalPFN](https://arxiv.org/abs/2602.20223) (CVPR 2026) - Projects image and text representations into tokens that a tabular PFN can process. [Code](https://github.com/too-z/MultiModalPFN)
+- [MMView](https://arxiv.org/abs/2612.40043) (arXiv 2026) - Distributes image and text embeddings from frozen layers and fine-tuned adapters across ensemble members in TabPFN-3.5 and TabICLv2. [Code and results](https://github.com/yandex-research/mmview)
 - [XPFN](https://arxiv.org/abs/2612.34571) (arXiv 2026) - Queries synthetic response functions on subsets of features to teach a regressor to predict outcomes and estimate Shapley values in one pass. [Code](https://github.com/ruid7181/XPFN)
+- [DefectPFN](https://arxiv.org/abs/2612.32068) (arXiv 2026) - Trains on synthetic project pairs and selects a source project with overlapping software metrics to predict defects in an unlabeled project.
 
 ## Architecture and efficiency
 
 - [TuneTables](https://proceedings.neurips.cc/paper_files/paper/2024/hash/97dc07f1253ab33ee514f395a82fa7cc-Abstract-Conference.html) (NeurIPS 2024) - Learns a short context that represents a larger training set through parameter-efficient tuning.
 - [PICS](https://arxiv.org/abs/2612.35368) (arXiv 2026) - Optimizes a small synthetic table using class probabilities, then tests whether different frozen classifiers can reuse that context. [Code](https://github.com/oroelipas/PICS)
 - [Chunked TabPFN](https://arxiv.org/abs/2509.00326) (arXiv 2025) - Computes attention in tiles to retain the full context without further training. [Code](https://github.com/mrsergazinov/chunk_tabpfn)
-- [FirePFN](https://arxiv.org/abs/2612.05628) (arXiv 2026) - Combines state-space and linear attention layers to process the training context at a cost that scales linearly with its row count. [Code](https://github.com/LUH-AI/FirePFN)
+- [FirePFN](https://arxiv.org/abs/2612.05628) (arXiv 2026) - Combines state-space and linear attention layers to process the training context at a cost that scales linearly with its row count. [Code](https://github.com/LUH-AI/FirePFN) · [Regression support in v0.0.5](https://github.com/LUH-AI/FirePFN/releases/tag/v0.0.5)
 - [TabPFN-Wide](https://arxiv.org/abs/2510.06162) (arXiv 2025) - Continues pretraining for settings with thousands of features and few observations. [Code](https://github.com/not-a-feature/TabPFN-Wide)
 - [EquiTabPFN](https://proceedings.neurips.cc/paper_files/paper/2025/hash/5a66c7adffdbde9dd5e78820cbf6935c-Abstract-Conference.html) (NeurIPS 2025) - Designs the network so that permuting target labels permutes its predictions correspondingly.
 
@@ -99,6 +102,7 @@ Each paper appears once in the index. An arXiv label identifies the linked versi
 - [TempoPFN](https://arxiv.org/abs/2510.25502) (NeurIPS 2026) - Trains a linear recurrent network on synthetic series for long-horizon forecasting. [Code](https://github.com/automl/TempoPFN) · [Weights](https://huggingface.co/AutoML-org/TempoPFN)
 - [CausalTimePrior](https://arxiv.org/abs/2603.11090) (TSALM Workshop at ICLR 2026) - Generates paired observational and interventional series from temporal causal models for training and evaluating PFNs. [Code](https://github.com/thummd/CausalTimePrior) · [Checkpoint and test set](https://huggingface.co/thummd/causal-time-prior-pfn)
 - [MTS-CFM](https://arxiv.org/abs/2612.05159) (arXiv 2026) - Forecasts outcomes and time-varying covariates together under a planned treatment sequence using a prior over temporal causal models.
+- [Tabular Foundation Models for Time Series Segmentation](https://arxiv.org/abs/2612.34534) (NeSy-FM Workshop at AAAI 2027) - Combines TabPFN-3.5 predictions on sliding windows with a Viterbi decoder that penalizes label changes along a subsurface profile.
 
 ## Bayesian optimization
 
