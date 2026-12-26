@@ -76,6 +76,7 @@ Each paper appears once in the index. An arXiv label identifies the linked versi
 
 - [TuneTables](https://proceedings.neurips.cc/paper_files/paper/2024/hash/97dc07f1253ab33ee514f395a82fa7cc-Abstract-Conference.html) (NeurIPS 2024) - Learns a short context that represents a larger training set through parameter-efficient tuning.
 - [PICS](https://arxiv.org/abs/2612.35368) (arXiv 2026) - Optimizes a small synthetic table using class probabilities, then tests whether different frozen classifiers can reuse that context. [Code](https://github.com/oroelipas/PICS)
+- [CoCoTab](https://arxiv.org/abs/2612.34981) (arXiv 2026) - Fine-tunes TabPFN-3 and TabICLv2 using learned attention biases for column pairs and a hypergraph of related columns identified by a language model.
 - [Chunked TabPFN](https://arxiv.org/abs/2509.00326) (arXiv 2025) - Computes attention in tiles to retain the full context without further training. [Code](https://github.com/mrsergazinov/chunk_tabpfn)
 - [FirePFN](https://arxiv.org/abs/2612.05628) (arXiv 2026) - Combines state-space and linear attention layers to process the training context at a cost that scales linearly with its row count. [Code](https://github.com/LUH-AI/FirePFN) · [Regression support in v0.0.5](https://github.com/LUH-AI/FirePFN/releases/tag/v0.0.5)
 - [TabPFN-Wide](https://arxiv.org/abs/2510.06162) (arXiv 2025) - Continues pretraining for settings with thousands of features and few observations. [Code](https://github.com/not-a-feature/TabPFN-Wide)
