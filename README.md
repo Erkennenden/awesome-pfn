@@ -55,12 +55,14 @@ Each paper appears once in the index. An arXiv label identifies the linked versi
 - [TabMGP](https://proceedings.mlr.press/v306/ng26a.html) (ICML 2026) - Uses TabPFN as a predictive rule to obtain martingale posteriors for parameters defined by a loss function. [Code](https://github.com/weiyaw/tabmgp)
 - [Looking One Row Ahead](https://arxiv.org/abs/2612.26375) (arXiv 2026) - Estimates the posterior covariance of the regression function from the change in predictions after appending a row with a label sampled from the model.
 - [PFN-TS](https://arxiv.org/abs/2605.10137) (arXiv 2026) - Estimates uncertainty in mean rewards for Thompson sampling by comparing PFN predictions at geometrically spaced points in the reward history.
-- [EpICL](https://arxiv.org/abs/2612.04473) (arXiv 2026) - Uses a warped Student-t process to model uncertainty about the conditional outcome distribution and dependence across predictions. [Code](https://github.com/ElSacho/EpICL)
+- [EpICL](https://arxiv.org/abs/2612.04473) (arXiv 2026) - Uses a warped Student-t process to model uncertainty about the conditional outcome distribution and dependence across predictions. [Code](https://github.com/ElSacho/EpICL) · [Amortized copula in v0.2.0](https://github.com/ElSacho/EpICL/blob/116c9c56b8a6967d7d736c54a539cd3f5286653a/README.md#models)
 - [WeightedPFN](https://arxiv.org/abs/2611.29789) (arXiv 2026) - Combines weighted attention and a normalized weighted loss to learn from samples with unequal weights. [Code](https://github.com/xiajunwen1007/WeightedPFN) · [Gated weights](https://huggingface.co/xiajunwen/WeightedPFN)
 - [Debiased Prior-Data Fitted Networks for Amortized Bayesian Semi-Parametric Inference](https://arxiv.org/abs/2610.28314) (arXiv 2026) - Uses efficient influence functions to correct training labels or adjust the prior when estimating means and weighted average treatment effects.
 - [CR-PFN](https://arxiv.org/abs/2612.36398) (arXiv 2026) - Predicts cumulative incidence for competing risks from censored observations by modeling the time and cause of the first event jointly.
+- [MCDA-PFN](https://arxiv.org/abs/2612.45468) (arXiv 2026) - Learns from simulated pairwise choices to estimate posterior probabilities for six decision rules and distributions over their parameters. [Code](https://gitlab.ulb.be/smg/mcda-pfn) · [Weights](https://gitlab.ulb.be/-/project/5911/uploads/968900d87338431c7c3558b6d4f44646/mcda_pfn_v1.pt)
 - [Mechanistic Evidence for Spectral Structures in Prior-Data Fitted Networks](https://arxiv.org/abs/2601.21731) (arXiv 2026) - Probes hidden representations and decodes them into stationary kernels for Gaussian process regression.
 - [Understanding Tabular Foundation Model via Operator Learning](https://arxiv.org/abs/2612.44279) (arXiv 2026) - Derives prediction error bounds for TabPFN-style transformers when tasks share a spectral structure.
+- [Tabular Foundation Models for Regression: A Statistical Analysis of Comparative Prediction Risk](https://arxiv.org/abs/2612.46775) (arXiv 2026) - Separates prior mismatch from errors in approximating the posterior mean to derive when a PFN has lower prediction risk than conventional regressors.
 
 ## Tabular models
 
@@ -73,8 +75,10 @@ Each paper appears once in the index. An arXiv label identifies the linked versi
 - [MultiModalPFN](https://arxiv.org/abs/2602.20223) (CVPR 2026) - Projects image and text representations into tokens that a tabular PFN can process. [Code](https://github.com/too-z/MultiModalPFN)
 - [MMView](https://arxiv.org/abs/2612.40043) (arXiv 2026) - Distributes image and text embeddings from frozen layers and fine-tuned adapters across ensemble members in TabPFN-3.5 and TabICLv2. [Code and results](https://github.com/yandex-research/mmview)
 - [XPFN](https://arxiv.org/abs/2612.34571) (arXiv 2026) - Queries synthetic response functions on subsets of features to teach a regressor to predict outcomes and estimate Shapley values in one pass. [Code](https://github.com/ruid7181/XPFN)
+- [Strategic Prior-Data Fitted Network (SPN)](https://proceedings.mlr.press/v306/lv26g.html) (ICML 2026) - Adapts a frozen TabPFN by pairing each context row with a simulated best response to a deployed decision rule. [Code](https://github.com/lvxinpeng1/SPN)
 - [DefectPFN](https://arxiv.org/abs/2612.32068) (arXiv 2026) - Trains on synthetic project pairs and selects a source project with overlapping software metrics to predict defects in an unlabeled project.
 - [ZEN and FOCUS](https://arxiv.org/abs/2610.06693) (arXiv 2026) - ZEN scores anomalies by nearest-neighbor distances in frozen TabPFN embeddings, and FOCUS downweights suspected outliers when fine-tuning the model. [Code](https://github.com/Maximilianb1/zen-focus-tabular-anomaly-detection)
+- [TFM-Rank](https://arxiv.org/abs/2612.46070) (arXiv 2026) - Reuses a compressed context across similar search queries and trains a shared adapter on pairwise preferences to refine a frozen TabPFN’s relevance scores. [Code](https://github.com/Stephen-SMJ/TFM-Rank)
 
 ## Architecture and efficiency
 
@@ -86,6 +90,7 @@ Each paper appears once in the index. An arXiv label identifies the linked versi
 - [FirePFN](https://arxiv.org/abs/2612.05628) (arXiv 2026) - Combines state-space and linear attention layers to process the training context at a cost that scales linearly with its row count. [Code](https://github.com/LUH-AI/FirePFN) · [Regression support in v0.0.5](https://github.com/LUH-AI/FirePFN/releases/tag/v0.0.5)
 - [TabPFN-Wide](https://arxiv.org/abs/2510.06162) (arXiv 2025) - Continues pretraining for settings with thousands of features and few observations. [Code](https://github.com/not-a-feature/TabPFN-Wide)
 - [EquiTabPFN](https://proceedings.neurips.cc/paper_files/paper/2025/hash/5a66c7adffdbde9dd5e78820cbf6935c-Abstract-Conference.html) (NeurIPS 2025) - Designs the network so that permuting target labels permutes its predictions correspondingly.
+- [OrbitTune](https://arxiv.org/abs/2612.46040) (arXiv 2026) - Fine-tunes TabPFN and LimiX on equivalent encodings of features and labels, mapping predictions back to the original encoding before computing the loss.
 
 ## Causal inference
 
@@ -126,6 +131,7 @@ Each paper appears once in the index. An arXiv label identifies the linked versi
 - [Cluster-PFN](https://arxiv.org/abs/2510.24318) (arXiv 2025) - Infers cluster counts and assignments under a finite Gaussian mixture prior, including when entries are missing. [Code and checkpoints](https://github.com/pbhaskaran/Cluster-PFN)
 - [TabClustPFN](https://arxiv.org/abs/2601.21656) (NeurIPS 2026) - Separates cluster-count prediction from partition inference and uses a loss invariant to cluster numbering. [Code](https://github.com/Tianqi-Zhao/TabClustPFN)
 - [GraphPFN](https://proceedings.mlr.press/v306/eremeev26a.html) (ICML 2026) - Samples attributed graphs and adds neighborhood aggregation to a tabular model for node prediction. [Code](https://github.com/yandex-research/graphpfn) · [Weights](https://huggingface.co/eremeev-d/graphpfn-1.3)
+- [Looped NodePFN](https://arxiv.org/abs/2612.45524) (arXiv 2026) - Repeats one block for node classification and selects the depth for each graph by scoring predictions on held-out labeled nodes.
 - [NeoGFM](https://arxiv.org/abs/2612.25112) (arXiv 2026) - Trains a transformer with neighborhood attention on synthetic graphs for node classification, node regression and link prediction. [Code](https://github.com/neo4j/graph-foundation-models) · [Weights](https://huggingface.co/neo4j/NeoGFM)
 - [MosaicPFN](https://arxiv.org/abs/2612.28765) (arXiv 2026) - Infers missing transition and observation probabilities from partial interaction traces so a solver can reuse the same local rules in a new object graph. [Interactive examples](https://hkbu-knowcomp.github.io/MosaicPFN/)
 
@@ -143,6 +149,7 @@ Each paper appears once in the index. An arXiv label identifies the linked versi
 - [A Closer Look at TabPFN v2](https://proceedings.neurips.cc/paper_files/paper/2025/hash/c57b3718381cb2bf9c1ccd63377f2448-Abstract-Conference.html) (NeurIPS 2025) - Probes how the model handles heterogeneous features and studies the representations it learns.
 - [Realistic Evaluation of TabPFN v2 in Open Environments](https://arxiv.org/abs/2505.16226) (arXiv 2025) - Tests performance under distribution shifts and class imbalance.
 - [When to Trust a PFN](https://arxiv.org/abs/2611.34767) (NeurIPS 2026) - Uses a labeled reference set to detect harmful shifts in unlabeled batches by testing how readily a decoder can disagree with its own predictions. [CALD implementation for nanoTabICLv2](https://github.com/teivng/cald)
+- [TabVeto](https://arxiv.org/abs/2612.46917) (arXiv 2026) - Uses a second TabPFN on complete columns to flag reversals in the link between missingness and class labels without seeing test labels.
 - [Rethinking Tabular Foundation Models On Data Streams](https://arxiv.org/abs/2610.05352) (arXiv 2026) - Evaluates context selection, prediction latency and recovery from drift for TabPFN and other classifiers on 12 data streams.
 - [When Does Fine-Tuning Help Tabular Foundation Models?](https://arxiv.org/abs/2612.31665) (arXiv 2026) - Compares eight models with and without supervised fine-tuning across 55 datasets and identifies tasks where updating the weights hurts performance. [Code and results](https://github.com/hujuDev/tfm-finetuning)
 - [Beyond Oracle Headroom](https://arxiv.org/abs/2612.43553) (arXiv 2026) - Tests whether choosing a context for each query beats using a fixed retrieval rule or averaging predictions across the same candidate contexts.
