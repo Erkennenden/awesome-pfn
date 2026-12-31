@@ -91,6 +91,7 @@ Each paper appears once in the index. An arXiv label identifies the linked versi
 - [TabPFN-Wide](https://arxiv.org/abs/2510.06162) (arXiv 2025) - Continues pretraining for settings with thousands of features and few observations. [Code](https://github.com/not-a-feature/TabPFN-Wide)
 - [EquiTabPFN](https://proceedings.neurips.cc/paper_files/paper/2025/hash/5a66c7adffdbde9dd5e78820cbf6935c-Abstract-Conference.html) (NeurIPS 2025) - Designs the network so that permuting target labels permutes its predictions correspondingly.
 - [OrbitTune](https://arxiv.org/abs/2612.46040) (arXiv 2026) - Fine-tunes TabPFN and LimiX on equivalent encodings of features and labels, mapping predictions back to the original encoding before computing the loss.
+- [DrTab](https://arxiv.org/abs/2612.47794) (technical report, 2026) - Rotates held-out rows to decide when to stop tuning low-rank adapters or keep the frozen model, then uses the full table at prediction time.
 
 ## Causal inference
 
@@ -112,6 +113,7 @@ Each paper appears once in the index. An arXiv label identifies the linked versi
 - [ForecastPFN](https://proceedings.neurips.cc/paper_files/paper/2023/hash/0731f0e65559059eb9cd9d6f44ce2dd8-Abstract.html) (NeurIPS 2023) - Trains on synthetic series to forecast a new series from a short history.
 - [LaT-PFN](https://arxiv.org/abs/2405.10093) (arXiv 2024) - Predicts in a learned latent space using related series as additional context. [Code](https://github.com/StijnVerdenius/Lat-PFN)
 - [TabPFN-TS](https://arxiv.org/abs/2501.02945) (TMLR 2026) - Turns forecasting into tabular regression with time features and tests how covariates and the choice of backbone affect forecasts. [Code](https://github.com/PriorLabs/tabpfn-time-series)
+- [RocketPFN](https://arxiv.org/abs/2606.21786) (TMLR 2026) - Compares random convolutional features with pretrained time series embeddings while keeping TabPFN as the classifier.
 - [TempoPFN](https://arxiv.org/abs/2510.25502) (NeurIPS 2026) - Trains a linear recurrent network on synthetic series for long-horizon forecasting. [Code](https://github.com/automl/TempoPFN) · [Weights](https://huggingface.co/AutoML-org/TempoPFN)
 - [CausalTimePrior](https://arxiv.org/abs/2603.11090) (TSALM Workshop at ICLR 2026) - Generates paired observational and interventional series from temporal causal models for training and evaluating PFNs. [Code](https://github.com/thummd/CausalTimePrior) · [Checkpoint and test set](https://huggingface.co/thummd/causal-time-prior-pfn)
 - [MTS-CFM](https://arxiv.org/abs/2612.05159) (arXiv 2026) - Forecasts outcomes and time-varying covariates together under a planned treatment sequence using a prior over temporal causal models.
@@ -131,6 +133,7 @@ Each paper appears once in the index. An arXiv label identifies the linked versi
 - [Cluster-PFN](https://arxiv.org/abs/2510.24318) (arXiv 2025) - Infers cluster counts and assignments under a finite Gaussian mixture prior, including when entries are missing. [Code and checkpoints](https://github.com/pbhaskaran/Cluster-PFN)
 - [TabClustPFN](https://arxiv.org/abs/2601.21656) (NeurIPS 2026) - Separates cluster-count prediction from partition inference and uses a loss invariant to cluster numbering. [Code](https://github.com/Tianqi-Zhao/TabClustPFN)
 - [GraphPFN](https://proceedings.mlr.press/v306/eremeev26a.html) (ICML 2026) - Samples attributed graphs and adds neighborhood aggregation to a tabular model for node prediction. [Code](https://github.com/yandex-research/graphpfn) · [Weights](https://huggingface.co/eremeev-d/graphpfn-1.3)
+- [GadrPFN](https://arxiv.org/abs/2612.47843) (arXiv 2026) - Generates node features by simulating advection, diffusion and reaction on random graphs so neighboring nodes can develop similar or contrasting features.
 - [Looped NodePFN](https://arxiv.org/abs/2612.45524) (arXiv 2026) - Repeats one block for node classification and selects the depth for each graph by scoring predictions on held-out labeled nodes.
 - [NeoGFM](https://arxiv.org/abs/2612.25112) (arXiv 2026) - Trains a transformer with neighborhood attention on synthetic graphs for node classification, node regression and link prediction. [Code](https://github.com/neo4j/graph-foundation-models) · [Weights](https://huggingface.co/neo4j/NeoGFM)
 - [MosaicPFN](https://arxiv.org/abs/2612.28765) (arXiv 2026) - Infers missing transition and observation probabilities from partial interaction traces so a solver can reuse the same local rules in a new object graph. [Interactive examples](https://hkbu-knowcomp.github.io/MosaicPFN/)
@@ -146,13 +149,16 @@ Each paper appears once in the index. An arXiv label identifies the linked versi
 
 - [TabArena](https://proceedings.neurips.cc/paper_files/paper/2025/hash/1697e3fb412da11dc9488249f9e7bbc9-Abstract-Datasets_and_Benchmarks_Track.html) (NeurIPS 2025) - Compares tabular models across tuning budgets and validation strategies. [Code](https://github.com/autogluon/tabarena)
 - [BeyondArena](https://arxiv.org/abs/2606.30410) (NeurIPS 2026) - Compares 11 models across 142 datasets with random, temporal or grouped splits. [Examples](https://github.com/autogluon/tabarena/tree/main/examples/beyondarena) · [Datasets](https://huggingface.co/datasets/TabArena/BeyondArena)
+- [tabrun](https://arxiv.org/abs/2612.48398) (arXiv 2026) - Measures how long a classifier trained on synthetic tables takes to match CatBoost’s aggregate error across 98 BeyondArena tasks. [Code and training records](https://github.com/m-herre/tabrun)
+- [ScAn-Bench-TFM](https://arxiv.org/abs/2612.47552) (arXiv 2026) - Fits a surrogate to 3,288 nanoTabPFN training configurations to study how model size, synthetic table dimensions and optimizer settings should scale with compute.
 - [A Closer Look at TabPFN v2](https://proceedings.neurips.cc/paper_files/paper/2025/hash/c57b3718381cb2bf9c1ccd63377f2448-Abstract-Conference.html) (NeurIPS 2025) - Probes how the model handles heterogeneous features and studies the representations it learns.
 - [Realistic Evaluation of TabPFN v2 in Open Environments](https://arxiv.org/abs/2505.16226) (arXiv 2025) - Tests performance under distribution shifts and class imbalance.
 - [When to Trust a PFN](https://arxiv.org/abs/2611.34767) (NeurIPS 2026) - Uses a labeled reference set to detect harmful shifts in unlabeled batches by testing how readily a decoder can disagree with its own predictions. [CALD implementation for nanoTabICLv2](https://github.com/teivng/cald)
 - [TabVeto](https://arxiv.org/abs/2612.46917) (arXiv 2026) - Uses a second TabPFN on complete columns to flag reversals in the link between missingness and class labels without seeing test labels.
 - [Rethinking Tabular Foundation Models On Data Streams](https://arxiv.org/abs/2610.05352) (arXiv 2026) - Evaluates context selection, prediction latency and recovery from drift for TabPFN and other classifiers on 12 data streams.
 - [When Does Fine-Tuning Help Tabular Foundation Models?](https://arxiv.org/abs/2612.31665) (arXiv 2026) - Compares eight models with and without supervised fine-tuning across 55 datasets and identifies tasks where updating the weights hurts performance. [Code and results](https://github.com/hujuDev/tfm-finetuning)
-- [Beyond Oracle Headroom](https://arxiv.org/abs/2612.43553) (arXiv 2026) - Tests whether choosing a context for each query beats using a fixed retrieval rule or averaging predictions across the same candidate contexts.
+- [Beyond Oracle Headroom](https://arxiv.org/abs/2612.43553) (arXiv 2026) - Tests whether choosing a context for each query beats using a fixed retrieval rule or averaging predictions across the same candidate contexts. [Analysis code and aggregate results](https://github.com/alexwilliamclerk/beyond-oracle-headroom)
+- [LUCoS](https://arxiv.org/abs/2605.27254) (arXiv 2026) - Selects diverse rows to label using TabClustPFN embeddings and tests how much of the gain over random selection comes from covering more classes. [Code](https://github.com/ari-dasci/S-LUCoS)
 
 ## Software
 
