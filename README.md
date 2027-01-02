@@ -42,6 +42,7 @@ Each paper appears once in the index. An arXiv label identifies the linked versi
 
 - [The Future of Bayesian Prediction Is Prior-Fitted](https://proceedings.mlr.press/v267/muller25d.html) (ICML 2025, position paper) - Examines when the ability to simulate tasks makes prior fitting a useful way to spend pretraining compute.
 - [Mitra](https://proceedings.neurips.cc/paper_files/paper/2025/hash/177d68f4adef163b7b123b5c5adb3c60-Abstract-Conference.html) (NeurIPS 2025) - Studies how to select complementary synthetic generators for a mixture prior. [Classifier weights](https://huggingface.co/autogluon/mitra-classifier) · [Regressor weights](https://huggingface.co/autogluon/mitra-regressor)
+- [Tabular Foundation Models as Statistical Estimators](https://github.com/PinjunD/Tabular-Foundation-Models-as-Statistical-Estimators/blob/main/pretrain/function_approximation/report/README.md) (experiment report in Chinese, 2027) - Uses one training seed to compare a TabICLv2 model trained on a mixture of function families with an ensemble of specialists under Gaussian and Cauchy label noise. [Code and weights](https://github.com/PinjunD/Tabular-Foundation-Models-as-Statistical-Estimators)
 - [Structured Priors](https://arxiv.org/abs/2611.04056) (arXiv 2026) - Formalizes how operations such as mixing and projection combine component priors.
 - [The Supervision Ladder for Tabular Foundation Models](https://arxiv.org/abs/2612.28081) (arXiv 2026) - Shows how averaging over hidden simulator variables can reduce gradient variance for each query while increasing it for the whole table.
 - [Characterizing the Separability Gap in Prior-Data Fitted Networks](https://arxiv.org/abs/2610.14989) (arXiv 2026) - Shows when unlabeled query features carry information about the label mechanism, changing the target of Bayesian prediction.
@@ -170,6 +171,7 @@ For historical experiments, see the [original research code](docs/priors.md#orig
 
 - [PFNs](https://github.com/SamuelGabriel/PFNs) - Define a task generator, train a PFN and inspect the resulting predictive distribution.
 - [TFM-Playground](https://github.com/automl/TFM-Playground) - Pair nanoTabPFN and TabICL architectures with different synthetic data generators in a shared pretraining and evaluation pipeline.
+- [TabKit](https://github.com/LAMDA-Tabular/TabKit) - Compare predictive performance, fit time and inference time for independent implementations of TabPFN, TabICL and FirePFN on the same [TabArena-Lite splits](https://github.com/LAMDA-Tabular/TabKit/blob/main/benchmarks/tabarena/README.md#tabarena-lite-results).
 - [TabPFN](https://github.com/PriorLabs/TabPFN) - Run tabular classification and regression with the Prior Labs Python package and inspect [how test rows attend to training rows](https://github.com/PriorLabs/TabPFN/releases/tag/v10.5.0) in v3 and v3.5. [Example notebook](https://github.com/PriorLabs/tabpfn-cookbook/blob/main/notebooks/decoder_readout.ipynb)
 - [TabPFN Extensions](https://github.com/PriorLabs/tabpfn-extensions) - Explore feature selection, explanations, data generation and outlier detection.
 
